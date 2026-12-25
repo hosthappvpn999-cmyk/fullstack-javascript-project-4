@@ -46,23 +46,29 @@ test("handles relative images without extensions and leaves external images inta
   expect($("img").eq(2).attr("src")).toBe("");
 });
 
-test("saves the image as binary data and rewrites its source", async () => {
+test("downloads local images, styles, scripts and canonical links", async () => {
   const html = await fs.readFile(fixture("courses.html"), "utf8");
   const image = await fs.readFile(fixture("nodejs.png"));
   const expected = await fs.readFile(fixture("expected.html"), "utf8");
+  const styles = "h3 { color: green; }";
+  const script = 'console.log("Hexlet");';
   nock(origin)
     .get("/courses")
     .reply(200, html)
     .get("/assets/professions/nodejs.png")
-    .reply(200, image);
+    .reply(200, image)
+    .get("/assets/application.css")
+    .reply(200, styles)
+    .get("/packs/js/runtime.js")
+    .reply(200, script);
 
   const result = await pageLoader(url, outputDir);
   const page = await fs.readFile(result, "utf8");
   expect(load(page).html()).toBe(load(expected).html());
-  const imagePath = path.join(
-    outputDir,
-    "ru-hexlet-io-courses_files",
-    "ru-hexlet-io-assets-professions-nodejs.png",
-  );
-  expect(await fs.readFile(imagePath)).toEqual(image);
+  const asset = (name) =>
+    path.join(outputDir, "ru-hexlet-io-courses_files", `ru-hexlet-io-${name}`);
+  expect(await fs.readFile(asset("assets-professions-nodejs.png"))).toEqual(image);
+  expect(await fs.readFile(asset("assets-application.css"), "utf8")).toBe(styles);
+  expect(await fs.readFile(asset("packs-js-runtime.js"), "utf8")).toBe(script);
+  expect(await fs.readFile(asset("courses.html"), "utf8")).toBe(html);
 });
