@@ -32,11 +32,19 @@ page-loader --output /var/tmp https://ru.hexlet.io/courses
 
 По умолчанию утилита сохраняет страницу в текущую директорию.
 
+Для отладки загрузки и запуска тестов с логами:
+
+```bash
+DEBUG=page-loader,axios page-loader https://ru.hexlet.io/courses
+DEBUG=page-loader,axios NODE_DEBUG=nock:* npm test
+```
+
 ## Демонстрации
 
 - [Скачивание HTML-страницы](https://asciinema.org/a/9y78hLCvAwDyrXkF)
 - [Скачивание изображений и замена ссылок](https://asciinema.org/a/4nuZ7649djvWYcQh)
 - [Скачивание стилей, скриптов и локальных ссылок](https://asciinema.org/a/t2Vj7oe2lIYag17S)
+- [Отладка загрузки страницы и ресурсов](https://asciinema.org/a/FpryDFvK86TCeH9Y)
 
 ---
 
