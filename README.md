@@ -35,6 +35,7 @@ page-loader --output /var/tmp https://ru.hexlet.io/courses
 ## Демонстрации
 
 - [Скачивание HTML-страницы](https://asciinema.org/a/9y78hLCvAwDyrXkF)
+- [Скачивание изображений и замена ссылок](https://asciinema.org/a/4nuZ7649djvWYcQh)
 
 ---
 
