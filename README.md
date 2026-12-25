@@ -1,8 +1,9 @@
 # Загрузчик страниц (JS)
 
 [![hexlet-check](https://github.com/hosthappvpn999-cmyk/fullstack-javascript-project-4/actions/workflows/hexlet-check.yml/badge.svg)](https://github.com/hosthappvpn999-cmyk/fullstack-javascript-project-4/actions)
+[![Node CI](https://github.com/hosthappvpn999-cmyk/fullstack-javascript-project-4/actions/workflows/nodejs.yml/badge.svg)](https://github.com/hosthappvpn999-cmyk/fullstack-javascript-project-4/actions/workflows/nodejs.yml)
 
-На базовом уровне научитесь работать с асинхронным кодом в JavaScript, писать тесты на Mock / Stub, работать с ошибками и исключениями, DOM, promises, async / await, работать с HTTP.
+Page Loader — консольная утилита, которая сохраняет веб-страницу на диск.
 
 Учебный проект Хекслета: https://ru.hexlet.io/programs/fullstack-javascript
 Как это должно работать: https://asciinema.org/a/dVKok25V5xW2SkjMF4LE8fZOw
@@ -13,16 +14,27 @@
 
 ## Установка
 
-<!-- Опишите установку: клонирование, зависимости, переменные окружения -->
+Для установки нужны Node.js 24, npm и Make.
 
 ```bash
 git clone https://github.com/hosthappvpn999-cmyk/fullstack-javascript-project-4.git
 cd fullstack-javascript-project-4
+make install
+npm link
 ```
 
 ## Использование
 
-<!-- Добавьте примеры запуска и запись asciinema — именно это смотрит работодатель -->
+```bash
+page-loader --help
+page-loader --output /var/tmp https://ru.hexlet.io/courses
+```
+
+По умолчанию утилита сохраняет страницу в текущую директорию.
+
+## Демонстрации
+
+- [Скачивание HTML-страницы](https://asciinema.org/a/9y78hLCvAwDyrXkF)
 
 ---
 
