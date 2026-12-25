@@ -6,13 +6,19 @@ import debug from "debug";
 import localize, { getName } from "./resources.js";
 
 const log = debug("page-loader");
-axiosDebug.addLogger(axios, debug("axios"));
+const client = axios.create({ validateStatus: (status) => status === 200, maxRedirects: 0 });
+axiosDebug.addLogger(client, debug("axios"));
+
+function download(url, responseType) {
+  log("Downloading %s", url);
+  return client.get(url, { responseType }).catch((error) => {
+    const reason = error.response ? `HTTP ${error.response.status}` : error.message;
+    throw new Error(`${url}: ${reason}`, { cause: error });
+  });
+}
 
 function saveResource(url, filepath) {
-  log("Downloading %s to %s", url, filepath);
-  return axios
-    .get(url, { responseType: "arraybuffer" })
-    .then(({ data }) => writeFile(filepath, data));
+  return download(url, "arraybuffer").then(({ data }) => writeFile(filepath, data));
 }
 
 function saveResources(resources, output, directory, page) {
@@ -27,14 +33,13 @@ function saveResources(resources, output, directory, page) {
   });
 }
 
-export default function pageLoader(address, output = process.cwd()) {
+function savePage(address, output) {
   const url = new URL(address);
   const name = getName(url);
   const filepath = resolve(output, `${name}.html`);
   const directory = `${name}_files`;
 
-  return axios
-    .get(url.href, { responseType: "text" })
+  return download(url.href, "text")
     .then(({ data }) => {
       const { html, resources } = localize(data, url, directory);
       log("Found %d local resources", resources.size);
@@ -48,4 +53,8 @@ export default function pageLoader(address, output = process.cwd()) {
       log("Saved page to %s", filepath);
       return filepath;
     });
+}
+
+export default function pageLoader(address, output = process.cwd()) {
+  return Promise.resolve().then(() => savePage(address, output));
 }

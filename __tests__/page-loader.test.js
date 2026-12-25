@@ -72,3 +72,24 @@ test("downloads local images, styles, scripts and canonical links", async () => 
   expect(await fs.readFile(asset("packs-js-runtime.js"), "utf8")).toBe(script);
   expect(await fs.readFile(asset("courses.html"), "utf8")).toBe(html);
 });
+
+test.each([201, 404, 500])("rejects HTTP %i for the page", async (status) => {
+  nock(origin).get("/courses").reply(status);
+  await expect(pageLoader(url, outputDir)).rejects.toThrow(`${url}: HTTP ${status}`);
+});
+
+test("reports the resource URL on a network failure", async () => {
+  nock(origin)
+    .get("/courses")
+    .reply(200, '<img src="/logo.png">')
+    .get("/logo.png")
+    .replyWithError("Connection reset");
+  await expect(pageLoader(url, outputDir)).rejects.toThrow(`${origin}/logo.png: Connection reset`);
+});
+
+test("rejects a missing output directory", async () => {
+  nock(origin).get("/courses").reply(200, "<p>Page</p>");
+  await expect(pageLoader(url, path.join(outputDir, "missing"))).rejects.toMatchObject({
+    code: "ENOENT",
+  });
+});

@@ -45,6 +45,7 @@ DEBUG=page-loader,axios NODE_DEBUG=nock:* npm test
 - [Скачивание изображений и замена ссылок](https://asciinema.org/a/4nuZ7649djvWYcQh)
 - [Скачивание стилей, скриптов и локальных ссылок](https://asciinema.org/a/t2Vj7oe2lIYag17S)
 - [Отладка загрузки страницы и ресурсов](https://asciinema.org/a/FpryDFvK86TCeH9Y)
+- [Ошибки HTTP, отсутствующая директория и код возврата](https://asciinema.org/a/MTOvy3GyLlmKAosw)
 
 ---
 
