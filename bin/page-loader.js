@@ -20,7 +20,7 @@ const { values, positionals } = parseArgs({
   options: {
     help: { type: "boolean", short: "h" },
     version: { type: "boolean", short: "V" },
-    output: { type: "string", short: "o", default: process.cwd() },
+    output: { type: "string", short: "o" },
   },
 });
 
@@ -36,7 +36,7 @@ Options:
 } else if (values.version) {
   console.log(packageInfo.version);
 } else if (positionals.length === 1) {
-  pageLoader(positionals[0], values.output)
+  pageLoader(positionals[0], values.output, "default")
     .then((filepath) => console.log(filepath))
     .catch((error) => {
       const message = error.path && fileErrors[error.code];
