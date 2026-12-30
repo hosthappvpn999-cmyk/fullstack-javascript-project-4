@@ -78,6 +78,11 @@ test.each([201, 404, 500])("rejects HTTP %i for the page", async (status) => {
   await expect(pageLoader(url, outputDir)).rejects.toThrow(`${url}: HTTP ${status}`);
 });
 
+test.each([404, 500])("reports the resource URL on HTTP %i", async (status) => {
+  nock(origin).get("/courses").reply(200, '<img src="/logo.png">').get("/logo.png").reply(status);
+  await expect(pageLoader(url, outputDir)).rejects.toThrow(`${origin}/logo.png: HTTP ${status}`);
+});
+
 test("reports the resource URL on a network failure", async () => {
   nock(origin)
     .get("/courses")
