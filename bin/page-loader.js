@@ -41,7 +41,7 @@ Options:
     .catch((error) => {
       const message = error.path && fileErrors[error.code];
       console.error(message ? `${message}: ${error.path}` : error.message);
-      process.exitCode = 1;
+      process.exit(1);
     });
 } else {
   console.error("Usage: page-loader [options] <url>");
